@@ -138,10 +138,9 @@ col_logo, col_title = st.columns([1, 8])
 
 with col_logo:
     st.image(
-        "card.jpg",
-        width=130,
-        output_format="jpg"
-    )
+        "card.jpeg",
+        width=150
+    ) 
 
 with col_title:
     st.title("CREDIT CARD FRAUD DETECTION")
