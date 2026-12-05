@@ -157,10 +157,41 @@ for kolom, (judul, nilai) in zip(
         </div>
         """, unsafe_allow_html=True)
 
-st.divider()
+st.divider() 
 
 # ==========================================
-# 7. RINGKASAN HASIL PREDIKSI
+# 7. CONFUSION MATRIX
+# ==========================================
+
+st.header("Confusion Matrix")
+
+st.markdown(
+    "Perbandingan antara kondisi transaksi sebenarnya "
+    "dan hasil prediksi model."
+)
+
+# Confusion matrix
+st.markdown("### Confusion Matrix Explanation")
+
+col1, col2 = st.columns(2)
+
+with col1:
+    st.metric("True Negative (TN)", int(tn))
+    st.caption("Transaksi normal yang berhasil diprediksi normal.")
+
+    st.metric("False Positive (FP)", int(fp))
+    st.caption("Transaksi normal yang salah diprediksi fraud.")
+
+with col2:
+    st.metric("False Negative (FN)", int(fn))
+    st.caption("Transaksi fraud yang salah diprediksi normal.")
+
+    st.metric("True Positive (TP)", int(tp))
+    st.caption("Transaksi fraud yang berhasil dideteksi.") 
+
+
+# ==========================================
+# 8. RINGKASAN HASIL PREDIKSI
 # ==========================================
 
 st.header("Prediction Summary")
@@ -182,7 +213,7 @@ with col3:
 st.divider() 
 
 # ==========================================
-# 8. TABEL HASIL PREDIKSI
+# 9. TABEL HASIL PREDIKSI
 # ==========================================
 
 st.header("Transaction Prediction Results")
@@ -210,7 +241,7 @@ st.dataframe(
 )
 
 # ==========================================
-# 9. FOOTER
+# 10. FOOTER
 # ==========================================
 
 st.divider()
