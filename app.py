@@ -138,7 +138,7 @@ col_logo, col_title = st.columns([1, 8])
 
 with col_logo:
     # Menampilkan gambar kartu kredit dari GitHub
-    st.image("logo.png", width=100)
+    st.image("card.jpg", width=100)
 
 with col_title:
     st.title("CREDIT CARD FRAUD DETECTION")
