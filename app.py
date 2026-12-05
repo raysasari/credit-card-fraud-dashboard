@@ -184,50 +184,9 @@ st.divider()
 # 7. CONFUSION MATRIX
 # ==========================================
 
-st.header("Confusion Matrix")
-
-st.markdown(
-    "Tabel ini membandingkan kondisi transaksi sebenarnya "
-    "dengan hasil prediksi model."
-)
-
-# Membuat tabel confusion matrix
-tabel_cm = pd.DataFrame(
-    cm,
-    index=["Actual Normal", "Actual Fraud"],
-    columns=["Predicted Normal", "Predicted Fraud"]
-)
-
-# Mengatur tampilan tabel menjadi hitam dan gold
-tabel_cm_styled = (
-    tabel_cm.style
-    .format("{:.0f}")
-    .set_properties(**{
-        "background-color": "#191919",
-        "color": "#FFFFFF",
-        "text-align": "center",
-        "font-size": "18px",
-        "font-weight": "bold",
-        "border": "1px solid #806B3E"
-    })
-    .set_table_styles([
-        {
-            "selector": "th",
-            "props": [
-                ("background-color", "#806B3E"),
-                ("color", "#FFFFFF"),
-                ("text-align", "center"),
-                ("font-weight", "bold"),
-                ("border", "1px solid #806B3E")
-            ]
-        }
-    ])
-)
-
-st.table(tabel_cm_styled)
 
 # Penjelasan setiap hasil confusion matrix
-st.markdown("### Confusion Matrix Explanation")
+st.markdown("### Confusion Matrix")
 
 col1, col2 = st.columns(2)
 
