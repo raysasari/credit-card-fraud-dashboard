@@ -1,5 +1,5 @@
 
-# Credit Card Fraud Detection Dashboard
+# Credit Card Fraud Detection Dashboard 
 
 A dashboard for displaying credit card fraud detection results
 using Logistic Regression.
