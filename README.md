@@ -17,4 +17,8 @@ Logistic Regression
 
 ## Dataset
 
-Credit Card Fraud Detection Dataset from Kaggle.
+Credit Card Fraud Detection Dataset from Kaggle. 
+
+## Live Dashboard
+
+[Open Credit Card Fraud Detection Dashboard](https://credit-card-fraud-dashboard-raysasari.streamlit.app/)
