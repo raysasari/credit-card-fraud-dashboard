@@ -1,13 +1,4 @@
 
----
-title: Credit Card Fraud Detection
-emoji: 💳
-colorFrom: yellow
-colorTo: gray
-sdk: docker
-app_port: 7860
----
-
 # Credit Card Fraud Detection Dashboard
 
 A dashboard for displaying credit card fraud detection results
