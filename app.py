@@ -160,81 +160,7 @@ for kolom, (judul, nilai) in zip(
 st.divider()
 
 # ==========================================
-# 7. CONFUSION MATRIX
-# ==========================================
-# ==========================================
-# 7. CONFUSION MATRIX
-# ==========================================
-
-st.header("Confusion Matrix")
-
-st.markdown(
-    "Perbandingan antara kondisi transaksi sebenarnya "
-    "dan hasil prediksi model."
-)
-
-# Membuat tabel confusion matrix
-tabel_cm = pd.DataFrame(
-    cm,
-    index=["Actual Normal", "Actual Fraud"],
-    columns=["Predicted Normal", "Predicted Fraud"]
-)
-
-# Menampilkan tabel dengan warna hitam dan emas
-tabel_cm_tampil = (
-    tabel_cm.style
-    .format("{:.0f}")
-    .set_properties(**{
-        "background-color": "#191919",
-        "color": "#FFFFFF",
-        "text-align": "center",
-        "font-size": "18px",
-        "font-weight": "bold",
-        "border": "1px solid #806B3E"
-    })
-    .set_table_styles([
-        {
-            "selector": "th",
-            "props": [
-                ("background-color", "#806B3E"),
-                ("color", "#FFFFFF"),
-                ("text-align", "center"),
-                ("font-weight", "bold"),
-                ("border", "1px solid #806B3E")
-            ]
-        },
-        {
-            "selector": "caption",
-            "props": [
-                ("color", "#FFFFFF"),
-                ("font-size", "16px")
-            ]
-        }
-    ])
-)
-
-st.table(tabel_cm_tampil)
-
-# Penjelasan hasil confusion matrix
-st.markdown("### Confusion Matrix Explanation")
-
-col1, col2 = st.columns(2)
-
-with col1:
-    st.metric("True Negative (TN)", int(tn))
-    st.caption("Transaksi normal yang berhasil diprediksi normal.")
-
-    st.metric("False Positive (FP)", int(fp))
-    st.caption("Transaksi normal yang salah diprediksi fraud.")
-
-with col2:
-    st.metric("False Negative (FN)", int(fn))
-    st.caption("Transaksi fraud yang salah diprediksi normal.")
-
-    st.metric("True Positive (TP)", int(tp))
-    st.caption("Transaksi fraud yang berhasil dideteksi.") 
-# ==========================================
-# 8. RINGKASAN HASIL PREDIKSI
+# 7. RINGKASAN HASIL PREDIKSI
 # ==========================================
 
 st.header("Prediction Summary")
@@ -253,10 +179,10 @@ with col2:
 with col3:
     st.metric("Predicted Normal", int(total_normal))
 
-st.divider()
+st.divider() 
 
 # ==========================================
-# 9. TABEL HASIL PREDIKSI
+# 8. TABEL HASIL PREDIKSI
 # ==========================================
 
 st.header("Transaction Prediction Results")
@@ -284,7 +210,7 @@ st.dataframe(
 )
 
 # ==========================================
-# 10. FOOTER
+# 9. FOOTER
 # ==========================================
 
 st.divider()
