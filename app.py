@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
@@ -41,7 +42,7 @@ f1 = f1_score(y_asli, y_prediksi, zero_division=0)
 # Menghitung confusion matrix
 cm = confusion_matrix(y_asli, y_prediksi, labels=[0, 1])
 
-# Mengambil nilai dari confusion matrix
+# Mengambil nilai confusion matrix
 tn, fp, fn, tp = cm.ravel()
 
 # ==========================================
@@ -51,14 +52,24 @@ tn, fp, fn, tp = cm.ravel()
 st.markdown("""
 <style>
 
-/* Latar belakang utama */
+/* Latar belakang dashboard */
 .stApp {
     background-color: #080808;
     color: #FFFFFF;
 }
 
+/* Warna teks umum */
+.stApp p,
+.stApp span,
+.stApp label,
+.stApp li,
+.stMarkdown,
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"] {
+    color: #FFFFFF !important;
+}
 
-/* Gold mengkilat untuk judul dashboard */
+/* Judul utama gold mengkilat */
 h1 {
     background: linear-gradient(
         90deg,
@@ -73,20 +84,9 @@ h1 {
     font-weight: 800;
 }
 
-/* Warna seluruh teks */
-.stApp p,
-.stApp span,
-.stApp label,
-.stApp li,
-.stMarkdown,
-[data-testid="stMetricLabel"],
-[data-testid="stMetricValue"] {
-    color: #FFFFFF !important;
-}
-
-/* Judul dashboard */
-h1, h2, h3 {
-    color: #FFFFFF !important;
+/* Judul bagian */
+h2, h3 {
+    color: #E5C77A !important;
     font-weight: 700;
 }
 
@@ -97,36 +97,34 @@ h1, h2, h3 {
 
 /* Kartu metrik */
 .metric-card {
-    background: #191919;
+    background: linear-gradient(145deg, #202020, #111111);
     border: 1px solid #C5A45A;
     border-radius: 14px;
     padding: 22px;
     text-align: center;
 }
 
-/* Nama metrik */
 .metric-title {
     color: #FFFFFF;
     font-size: 16px;
     font-weight: 600;
 }
 
-/* Nilai metrik */
 .metric-value {
     color: #F3D58A;
     font-size: 32px;
     font-weight: bold;
 }
 
-/* Tabel */
-[data-testid="stDataFrame"] {
-    border: 1px solid #C5A45A;
-    border-radius: 10px;
-}
-
 /* Garis pemisah */
 hr {
     border-color: #555555;
+}
+
+/* Tabel hasil prediksi */
+[data-testid="stDataFrame"] {
+    border: 1px solid #C5A45A;
+    border-radius: 10px;
 }
 
 </style>
@@ -136,14 +134,21 @@ hr {
 # 5. HEADER DASHBOARD
 # ==========================================
 
-st.title("💳 CREDIT CARD FRAUD DETECTION")
+col_logo, col_title = st.columns([1, 8])
 
-st.markdown(
-    "Dashboard untuk menampilkan hasil deteksi transaksi "
-    "kartu kredit menggunakan **Logistic Regression**."
-)
+with col_logo:
+    # Menampilkan gambar kartu kredit dari GitHub
+    st.image("logo.png", width=100)
 
-st.caption("Model: Logistic Regression | Threshold: 0.4")
+with col_title:
+    st.title("CREDIT CARD FRAUD DETECTION")
+
+    st.markdown(
+        "Dashboard untuk menampilkan hasil deteksi transaksi "
+        "kartu kredit menggunakan **Logistic Regression**."
+    )
+
+    st.caption("Model: Logistic Regression | Threshold: 0.4")
 
 st.divider()
 
@@ -173,7 +178,7 @@ for kolom, (judul, nilai) in zip(
         </div>
         """, unsafe_allow_html=True)
 
-st.divider() 
+st.divider()
 
 # ==========================================
 # 7. CONFUSION MATRIX
@@ -182,11 +187,46 @@ st.divider()
 st.header("Confusion Matrix")
 
 st.markdown(
-    "Perbandingan antara kondisi transaksi sebenarnya "
-    "dan hasil prediksi model."
+    "Tabel ini membandingkan kondisi transaksi sebenarnya "
+    "dengan hasil prediksi model."
 )
 
-# Confusion matrix
+# Membuat tabel confusion matrix
+tabel_cm = pd.DataFrame(
+    cm,
+    index=["Actual Normal", "Actual Fraud"],
+    columns=["Predicted Normal", "Predicted Fraud"]
+)
+
+# Mengatur tampilan tabel menjadi hitam dan gold
+tabel_cm_styled = (
+    tabel_cm.style
+    .format("{:.0f}")
+    .set_properties(**{
+        "background-color": "#191919",
+        "color": "#FFFFFF",
+        "text-align": "center",
+        "font-size": "18px",
+        "font-weight": "bold",
+        "border": "1px solid #806B3E"
+    })
+    .set_table_styles([
+        {
+            "selector": "th",
+            "props": [
+                ("background-color", "#806B3E"),
+                ("color", "#FFFFFF"),
+                ("text-align", "center"),
+                ("font-weight", "bold"),
+                ("border", "1px solid #806B3E")
+            ]
+        }
+    ])
+)
+
+st.table(tabel_cm_styled)
+
+# Penjelasan setiap hasil confusion matrix
 st.markdown("### Confusion Matrix Explanation")
 
 col1, col2 = st.columns(2)
@@ -203,8 +243,9 @@ with col2:
     st.caption("Transaksi fraud yang salah diprediksi normal.")
 
     st.metric("True Positive (TP)", int(tp))
-    st.caption("Transaksi fraud yang berhasil dideteksi.") 
+    st.caption("Transaksi fraud yang berhasil dideteksi.")
 
+st.divider()
 
 # ==========================================
 # 8. RINGKASAN HASIL PREDIKSI
@@ -226,7 +267,7 @@ with col2:
 with col3:
     st.metric("Predicted Normal", int(total_normal))
 
-st.divider() 
+st.divider()
 
 # ==========================================
 # 9. TABEL HASIL PREDIKSI
@@ -264,5 +305,6 @@ st.divider()
 
 st.caption(
     "Credit Card Fraud Detection | "
-    "Logistic Regression | Testing Dataset: 284 Transactions" 
-) 
+    "Logistic Regression | Testing Dataset: 284 Transactions"
+)
+ 
