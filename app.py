@@ -57,6 +57,22 @@ st.markdown("""
     color: #FFFFFF;
 }
 
+
+/* Gold mengkilat untuk judul dashboard */
+h1 {
+    background: linear-gradient(
+        90deg,
+        #C49A3A,
+        #FFF1B8,
+        #D4AF37,
+        #FFF4CC,
+        #C49A3A
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
 /* Warna seluruh teks */
 .stApp p,
 .stApp span,
